@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>생활연구소 픽 | 번호별 쿠팡 추천템 모아보기</title>
+  <meta name="description" content="생활연구소 픽 유튜브 영상 속 추천 제품을 번호로 빠르게 찾는 큐레이션 링크 허브입니다.">
+  <style>
+    :root {
+      --bg: #0d121c;
+      --surface: #182132;
+      --surface-2: #1f2b42;
+      --border: #2f405c;
+      --text: #f6f8fc;
+      --muted: #b6c3da;
+      --dim: #8292ad;
+      --amber: #ffba30;
+      --teal: #2dd4bf;
+      --coral: #ff6b4a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+    .ftc-banner {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #1a120b;
+      border-bottom: 2px solid var(--amber);
+      color: #ffe2a6;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding: 10px 14px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+    header.hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .brand-pill {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header.hero h1 {
+      margin: 4px 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.3px;
+    }
+    header.hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      margin: 14px 0 10px;
+    }
+    .search-box:focus {
+      border-color: var(--amber);
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cat-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--amber);
+      color: #0d121c;
+      border-color: var(--amber);
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hub-badge {
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .meta-chip {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .card-body {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .thumb {
+      flex: 0 0 96px;
+      width: 96px;
+      height: 96px;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d7e1ef;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .img-placeholder {
+      font-size: 11px;
+      color: #667085;
+      text-align: center;
+      padding: 6px;
+    }
+    .info {
+      min-width: 0;
+      flex: 1;
+    }
+    .tier {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+    .title {
+      margin: 0 0 5px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .pros {
+      margin: 10px 0 12px;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pros li {
+      margin-bottom: 3px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+    .cta-btn.live {
+      background: var(--amber);
+      color: #0d121c;
+    }
+    .cta-btn.pending {
+      background: var(--surface-2);
+      color: var(--dim);
+      border: 1px dashed var(--border);
+      cursor: default;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--dim);
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+    }
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="ftc-banner">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+  <main class="wrap">
+    <header class="hero">
+      <div class="brand-pill">생활연구소 픽 · @LifeLabPickKR</div>
+      <h1>번호별 추천템 바로가기</h1>
+      <p>영상 속 <strong>[번호]</strong>를 입력하면 해당 제품 쿠팡 링크를 바로 찾을 수 있습니다.</p>
+      <input id="q" class="search-box" type="search" placeholder="번호(예: 05, 5) 또는 제품명 검색..." aria-label="제품 번호 또는 이름 검색">
+    </header>
+    <div class="filters" role="tablist" aria-label="카테고리 필터">
+      <button type="button" class="cat-btn active" data-cat="all">전체</button><button type="button" class="cat-btn" data-cat="appliance_digital">가전·디지털</button><button type="button" class="cat-btn" data-cat="living_kitchen">원룸·주방</button><button type="button" class="cat-btn" data-cat="desk_sleep">홈오피스·수면</button><button type="button" class="cat-btn" data-cat="pet_care">반려동물</button><button type="button" class="cat-btn" data-cat="camping_leisure">캠핑·차박</button>
+    </div>
+    <div class="stats">
+      <span id="count-label">총 8개 제품</span>
+      <span>업데이트: 2026-12-29</span>
+    </div>
+    <section id="cards" class="list">
+      <article class="card" data-cat="living_kitchen" data-num="8" data-search="8 08 08번 이케아 스코디스 페그보드 세트 원룸·주방 데스크 벽면 픽">  <div class="card-top">    <span class="hub-badge">08번</span>    <span class="meta-chip">원룸·주방 · 방식 A · 쇼츠 픽</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_008.png" alt="이케아 스코디스 페그보드 세트" loading="lazy"></div>    <div class="info">      <div class="tier">데스크 벽면 픽</div>      <h2 class="title">이케아 스코디스 페그보드 세트</h2>      <div class="price">3.5만~4.9만원대</div>    </div>  </div>  <ul class="pros"><li>전용 클램프 거치대를 추가하면 벽에 못 박지 않고도 책상 뒷면에 수직 수납판을 세울 수 있습니다.</li><li>후크·바구니·클립을 원하는 위치에 재배치해 헤드셋, 케이블, 문구류를 한눈에 정리합니다.</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="living_kitchen" data-num="7" data-search="7 07 07번 이케아 로스코그 3단 트롤리 원룸·주방 이동식 다용도 픽">  <div class="card-top">    <span class="hub-badge">07번</span>    <span class="meta-chip">원룸·주방 · 방식 A · 쇼츠 픽</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_007.png" alt="이케아 로스코그 3단 트롤리" loading="lazy"></div>    <div class="info">      <div class="tier">이동식 다용도 픽</div>      <h2 class="title">이케아 로스코그 3단 트롤리</h2>      <div class="price">3.9만~4.6만원대</div>    </div>  </div>  <ul class="pros"><li>튼튼한 스틸 바스켓과 잠금 바퀴 덕분에 침대 협탁부터 주방 팬트리까지 두루 씁니다.</li><li>이사 가거나 방 구조를 바꿀 때 짐을 뺄 필요 없이 통째로 밀고 옮기면 끝입니다.</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="living_kitchen" data-num="6" data-search="6 06 06번 이케아 베스켄 4단 틈새 선반 원룸·주방 틈새 수납 픽">  <div class="card-top">    <span class="hub-badge">06번</span>    <span class="meta-chip">원룸·주방 · 방식 A · 쇼츠 픽</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_006.png" alt="이케아 베스켄 4단 틈새 선반" loading="lazy"></div>    <div class="info">      <div class="tier">틈새 수납 픽</div>      <h2 class="title">이케아 베스켄 4단 틈새 선반</h2>      <div class="price">1.5만~2.1만원대</div>    </div>  </div>  <ul class="pros"><li>깊이 23cm의 슬림한 규격이라 세탁기 옆·변기 옆·냉장고 틈새에 쏙 들어갑니다.</li><li>공구 없이 손으로 딸깍 끼워 조립하고 물에 젖어도 녹슬지 않는 플라스틱 소재입니다.</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="living_kitchen" data-num="5" data-search="5 05 05번 이케아 티스켄 흡착식 바구니 원룸·주방 욕실 무타공 픽">  <div class="card-top">    <span class="hub-badge">05번</span>    <span class="meta-chip">원룸·주방 · 방식 A · 쇼츠 픽</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_005.png" alt="이케아 티스켄 흡착식 바구니" loading="lazy"></div>    <div class="info">      <div class="tier">욕실 무타공 픽</div>      <h2 class="title">이케아 티스켄 흡착식 바구니</h2>      <div class="price">7천~1.2만원대</div>    </div>  </div>  <ul class="pros"><li>타일·유리 등 매끄러운 벽면에 눌러 붙이기만 하면 구멍 없이 고정됩니다.</li><li>바닥에 물빠짐 구멍이 있어 습한 원룸 욕실에서도 물때와 곰팡이가 적습니다.</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="appliance_digital" data-num="4" data-search="4 04 04번 드리미 x40 ultra 가전·디지털 플래그십 종결 픽">  <div class="card-top">    <span class="hub-badge">04번</span>    <span class="meta-chip">가전·디지털 · 방식 B · 본편 비교 있음</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_004.png" alt="드리미 X40 Ultra" loading="lazy"></div>    <div class="info">      <div class="tier">플래그십 종결 픽</div>      <h2 class="title">드리미 X40 Ultra</h2>      <div class="price">135만~155만원대</div>    </div>  </div>  <ul class="pros"><li>12,000Pa급 초강력 흡입력으로 카펫 속 먼지·반려동물 털 강력 제거</li><li>사이드 브러시와 물걸레가 모두 돌출되어 90도 구석 사각지대 최소화</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="appliance_digital" data-num="3" data-search="3 03 03번 삼성 비스포크 ai 스팀 가전·디지털 국내 as·살균 픽">  <div class="card-top">    <span class="hub-badge">03번</span>    <span class="meta-chip">가전·디지털 · 방식 B · 본편 비교 있음</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_003.png" alt="삼성 비스포크 AI 스팀" loading="lazy"></div>    <div class="info">      <div class="tier">국내 AS·살균 픽</div>      <h2 class="title">삼성 비스포크 AI 스팀</h2>      <div class="price">139만~169만원대</div>    </div>  </div>  <ul class="pros"><li>100도 고온 스팀 살균으로 물걸레 세균·냄새 관리 최상급</li><li>AI 사물 인식으로 얇은 충전 케이블·반려동물 배설물 정밀 회피</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="appliance_digital" data-num="2" data-search="2 02 02번 로보락 qrevo pro 가전·디지털 중급 밸런스 픽">  <div class="card-top">    <span class="hub-badge">02번</span>    <span class="meta-chip">가전·디지털 · 방식 B · 본편 비교 있음</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_002.png" alt="로보락 Qrevo Pro" loading="lazy"></div>    <div class="info">      <div class="tier">중급 밸런스 픽</div>      <h2 class="title">로보락 Qrevo Pro</h2>      <div class="price">95만~115만원대</div>    </div>  </div>  <ul class="pros"><li>물걸레 패드가 바깥으로 뻗는 확장 구조로 벽면·모서리 청소 탁월</li><li>60도 온수 세척과 열풍 건조로 물걸레 냄새 스트레스 크게 감소</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article><article class="card" data-cat="appliance_digital" data-num="1" data-search="1 01 01번 샤오미 로봇청소기 x20+ 가전·디지털 입문 가성비 픽">  <div class="card-top">    <span class="hub-badge">01번</span>    <span class="meta-chip">가전·디지털 · 방식 B · 본편 비교 있음</span>  </div>  <div class="card-body">    <div class="thumb"><img src="images/pick_001.png" alt="샤오미 로봇청소기 X20+" loading="lazy"></div>    <div class="info">      <div class="tier">입문 가성비 픽</div>      <h2 class="title">샤오미 로봇청소기 X20+</h2>      <div class="price">45만~52만원대</div>    </div>  </div>  <ul class="pros"><li>40~50만원대 가격에 자동 먼지비움+물걸레 세척 올인원 포함</li><li>6,000Pa 흡입력과 LDS 매핑으로 원룸·20평대 청소 무난</li></ul>  <div class="card-foot"><span class="cta-btn pending">쿠팡 링크 등록 대기중</span></div></article>
+    </section>
+    <footer>
+      가격과 재고는 쿠팡 실시간 정책에 따라 변동될 수 있습니다.<br>
+      일부 영상 시각 자료 및 내레이션은 AI 도구로 제작되었습니다.
+    </footer>
+  </main>
+  <script>
+    const qInput = document.getElementById('q');
+    const btns = Array.from(document.querySelectorAll('.cat-btn'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const countLabel = document.getElementById('count-label');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (qInput.value || '').trim().toLowerCase().replace(/번$/,'');
+      const qNum = /^\d+$/.test(q) ? String(parseInt(q, 10)) : '';
+      let visible = 0;
+      for (const card of cards) {
+        const catOk = activeCat === 'all' || card.dataset.cat === activeCat;
+        let qOk = true;
+        if (q) {
+          if (qNum) {
+            qOk = card.dataset.num === qNum || card.dataset.search.includes(q);
+          } else {
+            qOk = card.dataset.search.includes(q);
+          }
+        }
+        const show = catOk && qOk;
+        card.style.display = show ? '' : 'none';
+        if (show) visible += 1;
+      }
+      countLabel.textContent = '표시 중 ' + visible + '개 / 총 ' + cards.length + '개';
+    }
+
+    qInput.addEventListener('input', applyFilter);
+    for (const btn of btns) {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat || 'all';
+        applyFilter();
+      });
+    }
+  </script>
+</body>
+</html>
